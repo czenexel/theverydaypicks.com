@@ -1,0 +1,17 @@
+<script>
+(function () {
+  var cid = new URLSearchParams(location.search).get('cid');
+  if (!cid && window.dtpCallback && dtpCallback.getClickID) { try { cid = dtpCallback.getClickID(); } catch (e) {} }
+  if (!/^[A-Za-z0-9]{8,64}$/.test(cid || '')) return;
+  function keep() {
+    [].forEach.call(document.querySelectorAll('a[href*="get-kisora.com"]'), function (a) {
+      try {
+        var u = new URL(a.href);
+        if (!/(^|\.)get-kisora\.com$/.test(u.hostname) || u.searchParams.get('cid')) return;
+        u.searchParams.set('cid', cid); a.href = u.toString();
+      } catch (e) {}
+    });
+  }
+  keep(); document.addEventListener('DOMContentLoaded', keep); window.addEventListener('load', keep);
+})();
+</script>

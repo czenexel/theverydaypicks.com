@@ -606,5 +606,6 @@ a:hover{text-decoration:none}
 })();
 </script>
 
+{{ if hasPrefix .RelPermalink "/articles/kisora/" }}{{ partial "kisora-cid.html" . }}{{ end }}
 </body>
 </html>

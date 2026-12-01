@@ -1186,5 +1186,6 @@ main div[style*="#0e2330"]{font-family:var(--serif) !important}
 })();
 </script>
 
+{{ if hasPrefix .RelPermalink "/articles/kisora/" }}{{ partial "kisora-cid.html" . }}{{ end }}
 </body>
 </html>
